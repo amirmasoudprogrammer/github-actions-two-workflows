@@ -13,6 +13,11 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Run Greeting Action
+        id: greeting-action
         uses: ./.github/actions/greeting
         with:
           username: Amir
+
+      - name: Display Greeting Output
+        run: echo "${{ steps.greeting-action.outputs.greeting-message }}"
+        shell: bash
