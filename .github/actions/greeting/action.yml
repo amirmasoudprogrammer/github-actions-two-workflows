@@ -1,0 +1,16 @@
+
+name: Greeting Action
+description: Print a greeting message
+
+inputs:
+  username:
+    description: User name
+    required: true
+    default: Guest
+
+runs:
+  using: composite
+  steps:
+    - name: Show Greeting
+      run: echo "Hello ${{ inputs.username }}"
+      shell: bash
