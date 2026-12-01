@@ -17,7 +17,12 @@ jobs:
         uses: ./.github/actions/greeting
         with:
           username: Amir
+          role: Developer
 
-      - name: Display Greeting Output
+      - name: Display Greeting
         run: echo "${{ steps.greeting-action.outputs.greeting-message }}"
+        shell: bash
+
+      - name: Display User Name
+        run: echo "${{ steps.greeting-action.outputs.user-name }}"
         shell: bash
