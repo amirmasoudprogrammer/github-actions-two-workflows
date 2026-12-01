@@ -26,6 +26,6 @@ runs:
     - name: Create Greeting
       id: create
       run: |
-        echo "message=Hello ${{ inputs.username }}! Your role is ${{ inputs.role }}." >> "$GITHUB_OUTPUT"
+        echo "message=Welcome ${{ inputs.username }}! You are working as a ${ { inputs.role } }." >> "$GITHUB_OUTPUT"
         echo "username=${{ inputs.username }}" >> "$GITHUB_OUTPUT"
       shell: bash
