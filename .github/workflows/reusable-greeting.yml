@@ -1,0 +1,25 @@
+name: Reusable Greeting
+
+on:
+  workflow_call:
+    inputs:
+      username:
+        required: true
+        type: string
+
+    outputs:
+      greeting:
+        description: Greeting message
+        value: ${{ jobs.greeting.outputs.message }}
+
+jobs:
+  greeting:
+    runs-on: ubuntu-latest
+
+    outputs:
+      message: ${{ steps.create.outputs.message }}
+
+    steps:
+      - name: Create Greeting
+        id: create
+        run: echo "message=Hello ${{ inputs.username }}" >> "$GITHUB_OUTPUT"
