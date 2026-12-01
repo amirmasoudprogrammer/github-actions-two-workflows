@@ -8,9 +8,15 @@ inputs:
     required: true
     default: Guest
 
+outputs:
+  greeting-message:
+    description: The greeting message
+    value: ${{ steps.greeting.outputs.message }}
+
 runs:
   using: composite
   steps:
-    - name: Show Greeting
-      run: echo "Hello ${{ inputs.username }}"
+    - name: Create Greeting
+      id: greeting
+      run: echo "message=Hello ${{ inputs.username }}" >> "$GITHUB_OUTPUT"
       shell: bash
